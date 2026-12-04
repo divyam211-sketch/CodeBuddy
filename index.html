@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeBuddy - Student Coding Library</title>
+<meta name="description" content="Free coding examples, source codes and projects for students.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b1020;--panel:#141c30;--text:#f5f7ff;--muted:#a0acc3;--accent:#8b75ff;--border:#27334d}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+header{background:#11182b;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.nav{max-width:1200px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:25px;font-weight:bold;color:#a99aff}
+nav{display:flex;gap:22px;color:var(--muted);font-size:14px}
+nav a:hover,nav a.active{color:white}
+.hero{text-align:center;padding:65px 20px 45px;background:radial-gradient(ellipse at top,#292052 0%,#0b1020 70%)}
+.tag{color:#b7aaff;border:1px solid #5546a5;border-radius:30px;padding:8px 14px;font-size:12px}
+.hero h1{font-size:44px;max-width:750px;margin:25px auto 15px;line-height:1.15}
+.hero h1 span{color:#a28fff}
+.hero p{color:var(--muted);line-height:1.7;max-width:600px;margin:auto}
+.search{display:flex;max-width:570px;margin:25px auto;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:6px}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:12px}
+button{background:#8068f5;color:white;border:0;border-radius:8px;padding:11px 16px;cursor:pointer}
+button:hover{background:#6950df}
+button:disabled{opacity:.5;cursor:not-allowed}
+.container{max-width:1150px;margin:auto;padding:35px 22px}
+.section-title{font-size:25px;margin-bottom:8px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.categories,.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.category,.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:19px;transition:.2s}
+.category{cursor:pointer}
+.category:hover,.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.category.active{border-color:var(--accent);background:#211c40}
+.category .emoji{font-size:27px;margin-bottom:12px}
+.category h3,.card h3{font-size:17px;margin-bottom:8px}
+.category p,.card p{color:var(--muted);font-size:13px;line-height:1.6}
+.card{display:flex;flex-direction:column;gap:10px}
+.card .code-icon{font-size:25px}
+.meta{color:#b6a7ff;font-size:12px}
+.card button{align-self:flex-start;margin-top:auto}
+.library-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#codeCount{color:var(--muted);font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:35px;display:none}
+section{scroll-margin-top:85px}
+#codeModal{display:none;position:fixed;inset:0;background:#000b;z-index:30;padding:20px;overflow-y:auto}
+.modal-content{max-width:850px;margin:30px auto;background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+#codeOutput{background:#080d18;border:1px solid var(--border);border-radius:10px;padding:18px;white-space:pre-wrap;overflow-x:auto;color:#c8baff;font-size:13px;line-height:1.7;margin:16px 0;max-height:420px;overflow-y:auto}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+#explanation{color:var(--muted);font-size:14px;line-height:1.7;margin:15px 0}
+.preview-frame{width:100%;height:300px;background:white;border:0;border-radius:10px;display:none;margin-top:15px}
+footer{border-top:1px solid var(--border);padding:30px;text-align:center;color:var(--muted);font-size:13px;margin-top:35px}
+
+/* Admin Panel */
+#adminSection{display:none}
+.admin-box{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:25px}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;color:var(--muted)}
+.field input,.field select,.field textarea{
+width:100%;padding:12px;background:#080d18;border:1px solid var(--border);
+border-radius:8px;color:white;outline:none;font-family:Arial,sans-serif
+}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.secondary{background:#34415b}
+.danger{background:#c23e52}
+.success{background:#208b64}
+.admin-list{display:grid;gap:10px}
+.admin-item{background:#0d1425;border:1px solid var(--border);padding:14px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.admin-item p{font-size:13px;color:var(--muted);margin-top:5px}
+.admin-item-actions{display:flex;gap:8px}
+.notice{color:var(--muted);font-size:13px;line-height:1.6;margin-top:15px}
+#loginBox{max-width:450px;margin:30px auto}
+#adminContent{display:none}
+.status{font-size:13px;color:#7fe0b4;margin-top:10px}
+@media(max-width:750px){
+.nav{flex-wrap:wrap}
+nav{order:3;width:100%;overflow-x:auto;padding:8px 0}
+.hero h1{font-size:35px}
+.categories,.cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+.categories,.cards,.admin-form{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+<a class="logo" href="#" onclick="showPage('home');return false">CodeBuddy.</a>
+<nav>
+<a href="#" onclick="showPage('home');return false">Home</a>
+<a href="#codes" onclick="showPage('home')">Codes</a>
+<a href="#projects" onclick="showPage('home')">Projects</a>
+<a href="#tools" onclick="showPage('home')">Tools</a>
+<a href="#tutorials" onclick="showPage('home')">Tutorials</a>
+<a href="#" onclick="showPage('admin');return false">Admin Panel ⚙️</a>
+</nav>
+</div>
+</header>
+
+<section id="homePage">
+<section class="hero">
+<span class="tag">✦ STUDENT CODING COMMUNITY</span>
+<h1>Learn Coding. <span>Build Anything.</span></h1>
+<p>Explore free programming codes, practical examples and student projects.</p>
+<div class="search">
+<input id="searchInput" placeholder="Search any code..." oninput="renderCodes()">
+<button onclick="renderCodes()">Search</button>
+</div>
+</section>
+
+<main class="container">
+
+<section>
+<h2 class="section-title">Explore Categories</h2>
+<p class="sub">Choose your programming language.</p>
+<div class="categories" id="categories">
+<div class="category active" data-filter="All" onclick="setFilter('All')"><div class="emoji">🌐</div><h3>All Codes</h3><p>Explore everything</p></div>
+<div class="category" data-filter="HTML" onclick="setFilter('HTML')"><div class="emoji">🌐</div><h3>HTML</h3><p>Website structure</p></div>
+<div class="category" data-filter="CSS" onclick="setFilter('CSS')"><div class="emoji">🎨</div><h3>CSS</h3><p>Web design</p></div>
+<div class="category" data-filter="JavaScript" onclick="setFilter('JavaScript')"><div class="emoji">⚡</div><h3>JavaScript</h3><p>Interactive coding</p></div>
+<div class="category" data-filter="Python" onclick="setFilter('Python')"><div class="emoji">🐍</div><h3>Python</h3><p>Python programs</p></div>
+<div class="category" data-filter="C" onclick="setFilter('C')"><div class="emoji">💻</div><h3>C Programming</h3><p>Basic C programs</p></div>
+<div class="category" data-filter="C++" onclick="setFilter('C++')"><div class="emoji">🚀</div><h3>C++</h3><p>C++ examples</p></div>
+</div>
+</section>
+
+<section id="codes" style="margin-top:55px">
+<div class="library-top">
+<h2 class="section-title">Code Library</h2>
+<span id="codeCount"></span>
+</div>
+<p class="sub">Copy, download and learn from ready-made examples.</p>
+<div class="cards" id="codeCards"></div>
+<div class="empty" id="empty">No matching codes found.</div>
+</section>
+
+<section id="projects" style="margin-top:55px">
+<h2 class="section-title">Student Projects</h2>
+<p class="sub">Practical projects to improve your coding skills.</p>
+<div class="cards">
+<div class="card"><div class="code-icon">📝</div><h3>To-Do List</h3><p>Create a daily task manager using JavaScript.</p></div>
+<div class="card"><div class="code-icon">🎯</div><h3>Quiz App</h3><p>Build an interactive question and answer app.</p></div>
+<div class="card"><div class="code-icon">⏱️</div><h3>Stopwatch</h3><p>Create a working stopwatch.</p></div>
+<div class="card"><div class="code-icon">🧮</div><h3>Calculator</h3><p>Build a calculator with HTML, CSS and JS.</p></div>
+</div>
+</section>
+
+<section id="tools" style="margin-top:55px">
+<h2 class="section-title">Student Tools</h2>
+<p class="sub">Useful tools for coding and studying.</p>
+<div class="categories">
+<div class="category"><div class="emoji">🔢</div><h3>Calculator</h3><p>Quick calculations</p></div>
+<div class="category"><div class="emoji">📋</div><h3>Word Counter</h3><p>Count words and characters</p></div>
+<div class="category"><div class="emoji">🔤</div><h3>Text Formatter</h3><p>Format your text</p></div>
+<div class="category"><div class="emoji">🔗</div><h3>QR Generator</h3><p>Create QR codes</p></div>
+</div>
+</section>
+
+<section id="tutorials" style="margin-top:55px">
+<h2 class="section-title">Learn Programming</h2>
+<p class="sub">Start learning from simple examples.</p>
+<div class="category">
+<h3>Start with HTML</h3>
+<p>HTML creates the structure of a webpage. CSS styles it and JavaScript adds interactions.</p>
+</div>
+</section>
+
+</main>
+</section>
+
+<!-- ADMIN PAGE -->
+<main class="container" id="adminSection">
+<h2 class="section-title">⚙️ Admin Panel</h2>
+<p class="sub">Manage your CodeBuddy code library.</p>
+
+<div class="admin-box" id="loginBox">
+<h3>Admin Login</h3>
+<p class="notice">Enter your admin password to continue.</p>
+<div class="field" style="margin-top:15px">
+<label>Admin Password</label>
+<input type="password" id="adminPassword" placeholder="Enter password">
+</div>
+<div class="admin-actions">
+<button onclick="loginAdmin()">Login</button>
+</div>
+<p id="loginMessage" class="notice"></p>
+</div>
+
+<div id="adminContent">
+<div class="admin-box">
+<h3 id="formHeading">➕ Add New Code</h3>
+<p class="notice">Fill in the details below to add a code to your library.</p>
+
+<form id="codeForm" onsubmit="saveCode(event)">
+<div class="admin-form">
+<div class="field">
+<label>Code Title</label>
+<input id="newTitle" required placeholder="Example: HTML Registration Form">
+</div>
+
+<div class="field">
+<label>Programming Language</label>
+<select id="newLanguage" required onchange="updateExtension()">
+<option value="HTML">HTML</option>
+<option value="CSS">CSS</option>
+<option value="JavaScript">JavaScript</option>
+<option value="Python">Python</option>
+<option value="C">C</option>
+<option value="C++">C++</option>
+</select>
+</div>
+
+<div class="field">
+<label>Icon / Emoji</label>
+<input id="newIcon" value="💻" maxlength="8" required>
+</div>
+
+<div class="field">
+<label>File Extension</label>
+<input id="newExt" value="html" required>
+</div>
+
+<div class="field full">
+<label>Description</label>
+<input id="newDescription" required placeholder="Explain what this code does">
+</div>
+
+<div class="field full">
+<label>Complete Code</label>
+<textarea id="newCode" required placeholder="Paste your code here..."></textarea>
+</div>
+</div>
+
+<div class="admin-actions">
+<button type="submit" id="saveButton">➕ Add Code</button>
+<button type="button" class="secondary" onclick="resetForm()">Clear Form</button>
+</div>
+<p class="status" id="saveStatus"></p>
+</form>
+</div>
+
+<div class="admin-box">
+<div class="library-top">
+<h3>📚 Manage Codes</h3>
+<span id="adminCount" class="meta"></span>
+</div>
+<p class="notice">Edit or delete any code from your library.</p>
+<div class="admin-list" id="adminList"></div>
+</div>
+
+<div class="admin-box">
+<h3>Admin Session</h3>
+<p class="notice">Log out when you finish managing your codes.</p>
+<button class="danger" onclick="logoutAdmin()">Logout</button>
+</div>
+</div>
+</main>
+
+<footer>© 2026 CodeBuddy. Made for students, by developers.</footer>
+
+<!-- CODE VIEW MODAL -->
+<div id="codeModal">
+<div class="modal-content">
+<div class="modal-head">
+<h2 id="modalTitle">Code</h2>
+<button onclick="closeCode()">✕</button>
+</div>
+<span class="meta" id="modalLanguage"></span>
+<p id="explanation"></p>
+<pre id="codeOutput"></pre>
+<div class="modal-actions">
+<button onclick="copyCode()">📋 Copy Code</button>
+<button onclick="downloadCode()">⬇ Download Code</button>
+<button id="previewButton" onclick="showPreview()" style="display:none">▶ Live Preview</button>
+</div>
+<iframe class="preview-frame" id="previewFrame" sandbox="allow-scripts"></iframe>
+</div>
+</div>
+
+<script>
+// CHANGE THIS PASSWORD BEFORE USING THE ADMIN PANEL
+const ADMIN_PASSWORD = "admin123";
+
+const defaultCodes=[
+{id:1,title:"HTML Login Form",language:"HTML",icon:"🔐",ext:"html",description:"Create a basic login form using HTML.",code:`<!DOCTYPE html>
+<html>
+<body>
+<h2>Login Form</h2>
+<form>
+<input type="email" placeholder="Email" required>
+<br><br>
+<input type="password" placeholder="Password" required>
+<br><br>
+<button type="submit">Login</button>
+</form>
+</body>
+</html>`},
+{id:2,title:"CSS Button Design",language:"CSS",icon:"🎨",ext:"css",description:"Design a colorful button with CSS.",code:`button {
+ background: #8068f5;
+ color: white;
+ border: none;
+ padding: 12px 25px;
+ border-radius: 8px;
+ cursor: pointer;
+}
+button:hover {
+ background: #5d45cf;
+}`},
+{id:3,title:"JavaScript Calculator",language:"JavaScript",icon:"🧮",ext:"js",description:"Perform basic mathematical operations.",code:`let a = 10;
+let b = 5;
+
+console.log("Addition:", a + b);
+console.log("Subtraction:", a - b);
+console.log("Multiplication:", a * b);
+console.log("Division:", a / b);`},
+{id:4,title:"Even or Odd",language:"Python",icon:"🐍",ext:"py",description:"Check whether a number is even or odd.",code:`number = 10
+
+if number % 2 == 0:
+    print("Even Number")
+else:
+    print("Odd Number")`},
+{id:5,title:"Factorial Program",language:"C",icon:"💻",ext:"c",description:"Calculate factorial using a for loop.",code:`#include <stdio.h>
+int main() {
+ int n, i;
+ long long fact = 1;
+ scanf("%d", &n);
+
+ for(i = 1; i <= n; i++) {
+   fact *= i;
+ }
+
+ printf("%lld", fact);
+ return 0;
+}`},
+{id:6,title:"Hello World",language:"C++",icon:"🚀",ext:"cpp",description:"Your first C++ program.",code:`#include <iostream>
+using namespace std;
+
+int main() {
+ cout << "Hello World!";
+ return 0;
+}`},
+{id:7,title:"JavaScript Digital Clock",language:"JavaScript",icon:"⏰",ext:"js",description:"Display current time in the console.",code:`function showTime() {
+ const now = new Date();
+ console.log(now.toLocaleTimeString());
+}
+
+showTime();`},
+{id:8,title:"HTML Table",language:"HTML",icon:"📊",ext:"html",description:"Create a simple HTML table.",code:`<table border="1">
+<tr>
+<th>Name</th>
+<th>Marks</th>
+</tr>
+<tr>
+<td>Student 1</td>
+<td>90</td>
+</tr>
+</table>`},
+{id:9,title:"Python Addition",language:"Python",icon:"➕",ext:"py",description:"Add two numbers using Python.",code:`a = 10
+b = 20
+
+result = a + b
+print("Sum:", result)`},
+{id:10,title:"CSS Center Div",language:"CSS",icon:"📐",ext:"css",description:"Center an element horizontally and vertically.",code:`.container {
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ min-height: 100vh;
+}`},
+{id:11,title:"C++ Even or Odd",language:"C++",icon:"🔢",ext:"cpp",description:"Check if a number is even or odd.",code:`#include <iostream>
+using namespace std;
+
+int main() {
+ int n;
+ cin >> n;
+
+ if(n % 2 == 0)
+  cout << "Even";
+ else
+  cout << "Odd";
+
+ return 0;
+}`},
+{id:12,title:"JavaScript Alert",language:"JavaScript",icon:"🔔",ext:"js",description:"Show a simple alert message.",code:`alert("Welcome to CodeBuddy!");`}
+];
+
+let codes=loadCodes();
+let activeFilter="All";
+let selectedCode=null;
+let editingId=null;
+let adminLoggedIn=false;
+
+function loadCodes(){
+ try{
+  const saved=localStorage.getItem("codebuddy_codes");
+  return saved?JSON.parse(saved):[...defaultCodes];
+ }catch(error){
+  return [...defaultCodes];
+ }
+}
+
+function saveToStorage(){
+ try{
+  localStorage.setItem("codebuddy_codes",JSON.stringify(codes));
+  return true;
+ }catch(error){
+  alert("Could not save. Browser storage may be full or disabled.");
+  return false;
+ }
+}
+
+function renderCodes(){
+ const input=document.getElementById("searchInput");
+ const query=input.value.toLowerCase().trim();
+
+ const list=codes.filter(item=>{
+  const categoryMatch=activeFilter==="All"||item.language===activeFilter;
+  const searchMatch=(item.title+" "+item.language+" "+item.description+" "+item.code).toLowerCase().includes(query);
+  return categoryMatch&&searchMatch;
+ });
+
+ const container=document.getElementById("codeCards");
+ container.innerHTML="";
+
+ list.forEach(item=>{
+  const card=document.createElement("article");
+  card.className="card";
+
+  const icon=document.createElement("div");
+  icon.className="code-icon";
+  icon.textContent=item.icon;
+
+  const lang=document.createElement("span");
+  lang.className="meta";
+  lang.textContent=item.language;
+
+  const title=document.createElement("h3");
+  title.textContent=item.title;
+
+  const desc=document.createElement("p");
+  desc.textContent=item.description;
+
+  const btn=document.createElement("button");
+  btn.textContent="View Code →";
+  btn.onclick=()=>openCode(item.id);
+
+  card.append(icon,lang,title,desc,btn);
+  container.appendChild(card);
+ });
+
+ document.getElementById("codeCount").textContent=list.length+" codes found";
+ document.getElementById("empty").style.display=list.length?"none":"block";
+}
+
+function setFilter(filter){
+ activeFilter=filter;
+ document.querySelectorAll(".category[data-filter]").forEach(el=>{
+  el.classList.toggle("active",el.dataset.filter===filter);
+ });
+ renderCodes();
+ document.getElementById("codes").scrollIntoView({behavior:"smooth"});
+}
+
+function openCode(id){
+ selectedCode=codes.find(item=>item.id===id);
+ if(!selectedCode)return;
+
+ document.getElementById("modalTitle").textContent=selectedCode.title;
+ document.getElementById("modalLanguage").textContent=selectedCode.language;
+ document.getElementById("explanation").textContent=selectedCode.description;
+ document.getElementById("codeOutput").textContent=selectedCode.code;
+ document.getElementById("previewButton").style.display=selectedCode.language==="HTML"?"inline-block":"none";
+ document.getElementById("previewFrame").style.display="none";
+ document.getElementById("codeModal").style.display="block";
+ document.body.style.overflow="hidden";
+}
+
+function closeCode(){
+ document.getElementById("codeModal").style.display="none";
+ document.getElementById("previewFrame").style.display="none";
+ document.body.style.overflow="auto";
+ selectedCode=null;
+}
+
+function copyCode(){
+ if(!selectedCode)return;
+ navigator.clipboard.writeText(selectedCode.code)
+ .then(()=>alert("Code copied successfully!"))
+ .catch(()=>alert("Copy failed. Please select and copy manually."));
+}
+
+function downloadCode(){
+ if(!selectedCode)return;
+ const blob=new Blob([selectedCode.code],{type:"text/plain"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=selectedCode.title.replace(/[^a-z0-9]/gi,"_")+"."+selectedCode.ext;
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function showPreview(){
+ if(!selectedCode||selectedCode.language!=="HTML")return;
+ const frame=document.getElementById("previewFrame");
+ frame.style.display="block";
+ frame.srcdoc=selectedCode.code;
+}
+
+// PAGE NAVIGATION
+function showPage(page){
+ const home=document.getElementById("homePage");
+ const admin=document.getElementById("adminSection");
+
+ if(page==="admin"){
+  home.style.display="none";
+  admin.style.display="block";
+  renderAdminList();
+  window.scrollTo({top:0,behavior:"smooth"});
+ }else{
+  admin.style.display="none";
+  home.style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+}
+
+// ADMIN LOGIN
+function loginAdmin(){
+ const password=document.getElementById("adminPassword").value;
+ const message=document.getElementById("loginMessage");
+
+ if(password===ADMIN_PASSWORD){
+  adminLoggedIn=true;
+  document.getElementById("loginBox").style.display="none";
+  document.getElementById("adminContent").style.display="block";
+  message.textContent="";
+  renderAdminList();
+ }else{
+  message.textContent="Incorrect password. Try again.";
+  message.style.color="#ff7b8c";
+ }
+}
+
+function logoutAdmin(){
+ adminLoggedIn=false;
+ resetForm();
+ document.getElementById("adminContent").style.display="none";
+ document.getElementById("loginBox").style.display="block";
+ document.getElementById("adminPassword").value="";
+ document.getElementById("loginMessage").textContent="Logged out successfully.";
+}
+
+function updateExtension(){
+ const language=document.getElementById("newLanguage").value;
+ const extensions={
+  HTML:"html",CSS:"css",JavaScript:"js",
+  Python:"py",C:"c","C++":"cpp"
+ };
+ document.getElementById("newExt").value=extensions[language];
+}
+
+// ADD OR EDIT CODE
+function saveCode(event){
+ event.preventDefault();
+ if(!adminLoggedIn)return;
+
+ const item={
+  id:editingId!==null?editingId:Date.now(),
+  title:document.getElementById("newTitle").value.trim(),
+  language:document.getElementById("newLanguage").value,
+  icon:document.getElementById("newIcon").value.trim(),
+  ext:document.getElementById("newExt").value.trim().replace(/[^a-z0-9]/gi,""),
+  description:document.getElementById("newDescription").value.trim(),
+  code:document.getElementById("newCode").value
+ };
+
+ if(!item.title||!item.description||!item.code||!item.ext){
+  alert("Please fill all fields.");
+  return;
+ }
+
+ if(editingId!==null){
+  const index=codes.findIndex(code=>code.id===editingId);
+  if(index!==-1)codes[index]=item;
+ }else{
+  codes.unshift(item);
+ }
+
+ if(!saveToStorage())return;
+
+ renderCodes();
+ renderAdminList();
+ resetForm();
+
+ document.getElementById("saveStatus").textContent=
+ editingId===null?"Code added successfully!":"Code updated successfully!";
+}
+
+function editCode(id){
+ if(!adminLoggedIn)return;
+
+ const item=codes.find(code=>code.id===id);
+ if(!item)return;
+
+ editingId=id;
+ document.getElementById("newTitle").value=item.title;
+ document.getElementById("newLanguage").value=item.language;
+ document.getElementById("newIcon").value=item.icon;
+ document.getElementById("newExt").value=item.ext;
+ document.getElementById("newDescription").value=item.description;
+ document.getElementById("newCode").value=item.code;
+
+ document.getElementById("formHeading").textContent="✏️ Edit Code";
+ document.getElementById("saveButton").textContent="Save Changes";
+ document.getElementById("saveStatus").textContent="Editing: "+item.title;
+ document.getElementById("newTitle").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function deleteCode(id){
+ if(!adminLoggedIn)return;
+
+ const item=codes.find(code=>code.id===id);
+ if(!item)return;
+
+ if(!confirm('Are you sure you want to delete "'+item.title+'"?'))return;
+
+ codes=codes.filter(code=>code.id!==id);
+ if(!saveToStorage())return;
+
+ renderCodes();
+ renderAdminList();
+ if(editingId===id)resetForm();
+}
+
+function resetForm(){
+ editingId=null;
+ document.getElementById("codeForm").reset();
+ document.getElementById("newIcon").value="💻";
+ document.getElementById("newLanguage").value="HTML";
+ document.getElementById("newExt").value="html";
+ document.getElementById("formHeading").textContent="➕ Add New Code";
+ document.getElementById("saveButton").textContent="➕ Add Code";
+ document.getElementById("saveStatus").textContent="";
+}
+
+// ADMIN CODE LIST
+function renderAdminList(){
+ if(!adminLoggedIn)return;
+
+ const list=document.getElementById("adminList");
+ list.innerHTML="";
+
+ document.getElementById("adminCount").textContent=codes.length+" total codes";
+
+ if(codes.length===0){
+  list.textContent="No codes available. Add your first code above.";
+  return;
+ }
+
+ codes.forEach(item=>{
+  const row=document.createElement("div");
+  row.className="admin-item";
+
+  const info=document.createElement("div");
+  const title=document.createElement("strong");
+  title.textContent=item.icon+" "+item.title;
+
+  const details=document.createElement("p");
+  details.textContent=item.language+" • ."+item.ext;
+
+  info.append(title,details);
+
+  const actions=document.createElement("div");
+  actions.className="admin-item-actions";
+
+  const edit=document.createElement("button");
+  edit.textContent="Edit";
+  edit.onclick=()=>editCode(item.id);
+
+  const del=document.createElement("button");
+  del.textContent="Delete";
+  del.className="danger";
+  del.onclick=()=>deleteCode(item.id);
+
+  actions.append(edit,del);
+  row.append(info,actions);
+  list.appendChild(row);
+ });
+}
+
+document.getElementById("codeModal").addEventListener("click",function(e){
+ if(e.target===this)closeCode();
+});
+
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape")closeCode();
+});
+
+renderCodes();
+</script>
+
+</body>
+</html>
